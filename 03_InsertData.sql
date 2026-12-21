@@ -304,22 +304,3 @@ VALUES
     (8, 8);
 GO
 
-------
-
-
-USE TourismAgency;
-GO
-
-SELECT
-    s.name AS [Схема],
-    t.name AS [Таблица],
-    SUM(p.rows) AS [Количество_записей]
-FROM sys.tables AS t
-INNER JOIN sys.schemas AS s
-    ON t.schema_id = s.schema_id
-INNER JOIN sys.partitions AS p
-    ON t.object_id = p.object_id
-WHERE p.index_id IN (0, 1)
-GROUP BY s.name, t.name
-ORDER BY t.name;
-GO

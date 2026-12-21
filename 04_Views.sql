@@ -1,3 +1,4 @@
+-- Представление сведения о клиентах
 USE TourismAgency;
 GO
 
@@ -15,15 +16,8 @@ SELECT
 FROM [dbo].[Клиент];
 GO
 
-USE TourismAgency;
-GO
 
-SELECT *
-FROM [dbo].[View_Clients]
-ORDER BY [Фамилия], [Имя];
-GO
-
-
+-- Представление предоставляет сведения о бронировании, клиенте, сотруднике и туре
 USE TourismAgency;
 GO
 
@@ -49,15 +43,8 @@ JOIN [dbo].[Тур] AS t
     ON b.[ID_тура] = t.[ID_тура];
 GO
 
-USE TourismAgency;
-GO
 
-SELECT *
-FROM [dbo].[View_Bookings]
-ORDER BY [Дата_бронирования], [Номер_договора];
-GO
-
-
+-- Представление предоставляет сведения о турах, туристических направлениях и отелях
 USE TourismAgency;
 GO
 
@@ -81,100 +68,4 @@ JOIN [dbo].[Тур_Отель] AS th
     ON t.[ID_тура] = th.[ID_тура]
 JOIN [dbo].[Отель] AS h
     ON th.[ID_отеля] = h.[ID_отеля];
-GO
-
-USE TourismAgency;
-GO
-
-SELECT *
-FROM [dbo].[View_Tours_Hotels]
-ORDER BY [ID_тура];
-GO
-
--- ПРОВЕРКА СОЗДАННЫХ ПРЕДСТАВЛЕНИЙ
-USE TourismAgency;
-GO
-
-SELECT
-    v.[Название],
-    CASE
-        WHEN sv.object_id IS NOT NULL THEN N'Создано'
-        ELSE N'Не создано'
-    END AS [Статус],
-    sv.create_date AS [Дата_создания],
-    sv.modify_date AS [Дата_изменения]
-FROM
-(
-    VALUES
-        (N'View_Clients'),
-        (N'View_Bookings'),
-        (N'View_Tours_Hotels')
-) AS v([Название])
-LEFT JOIN sys.views AS sv
-    ON sv.name = v.[Название]
-ORDER BY v.[Название];
-GO
-
--- ТЕСТ ОБНОВЛЕНИЯ ДАННЫХ В ПРЕДСТАВЛЕНИЯХ UPDATE
-USE TourismAgency;
-GO
-
-UPDATE [dbo].[View_Clients]
-SET [Телефон] = [Телефон]
-WHERE [Данные_паспорта] = '4500123456';
-GO
-
-SELECT
-    [Данные_паспорта],
-    [Фамилия],
-    [Имя],
-    [Телефон]
-FROM [dbo].[View_Clients]
-WHERE [Данные_паспорта] = '4500123456';
-GO
-
--- ПРОВЕРКА ДОБАВЛЕНИЯ ЗАПИСИ ЧЕРЕЗ ПРЕДСТАВЛЕНИЕ INSERT
-USE TourismAgency;
-GO
-
-INSERT INTO [dbo].[View_Clients]
-(
-    [Данные_паспорта],
-    [Фамилия],
-    [Имя],
-    [Отчество],
-    [Телефон],
-    [Электронная_почта],
-    [Дата_рождения],
-    [Пол]
-)
-VALUES
-(
-    '9999000001',
-    N'Тестов',
-    N'Тест',
-    N'Тестович',
-    '+79990000001',
-    'test@example.com',
-    '2000-01-01',
-    N'Мужской'
-);
-GO
-
-SELECT *
-FROM [dbo].[View_Clients]
-WHERE [Данные_паспорта] = '9999000001';
-GO
-
--- ПРОВЕРКА УДАЛЕНИЯ ЗАПИСИ ЧЕРЕЗ ПРЕДСТАВЛЕНИЕ DELETE
-USE TourismAgency;
-GO
-
-DELETE FROM [dbo].[View_Clients]
-WHERE [Данные_паспорта] = '9999000001';
-GO
-
-SELECT *
-FROM [dbo].[View_Clients]
-WHERE [Данные_паспорта] = '9999000001';
 GO

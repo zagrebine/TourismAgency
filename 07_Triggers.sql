@@ -1,7 +1,7 @@
 USE TourismAgency;
 GO
 
--- ТРИГГЕР ПРОВЕРКА ДАТЫ БРОНИРОВАНИЯ
+-- Триггер проверки даты бронирования
 CREATE TRIGGER [dbo].[trg_CheckBookingDate]
 ON [dbo].[Бронирование]
 AFTER INSERT, UPDATE
@@ -21,7 +21,7 @@ BEGIN
 END;
 GO
 
--- ТРИГГЕР ПРОВЕРКА ДАТЫ ПРИБЫТИЯ АВИАРЕЙСА
+-- Триггер проверки даты прибытия авиарейса
 CREATE TRIGGER [dbo].[trg_CheckFlightDates]
 ON [dbo].[Авиарейс]
 AFTER INSERT, UPDATE
@@ -39,7 +39,7 @@ BEGIN
 END;
 GO
 
--- ТРИГГЕР ПРОВЕРКА ДАТЫ ОФОРМЛЕНИЯ БИЛЕТА
+-- Триггер проверки даты вылета при оформлении билета
 CREATE TRIGGER [dbo].[trg_CheckTicketDate]
 ON [dbo].[Билет]
 AFTER INSERT, UPDATE
@@ -59,22 +59,6 @@ BEGIN
 END;
 GO
 
---- ПРОВЕРКА СОЗДАНИЯ ТРИГГЕРОВ
-USE TourismAgency;
-GO
 
-SELECT
-    tr.[name] AS [Название_триггера],
-    OBJECT_NAME(tr.[parent_id]) AS [Таблица],
-    tr.[is_disabled] AS [Отключен],
-    tr.[create_date] AS [Дата_создания]
-FROM sys.triggers AS tr
-WHERE tr.[name] IN (
-    N'trg_CheckBookingDate',
-    N'trg_CheckFlightDates',
-    N'trg_CheckTicketDate'
-)
-ORDER BY tr.[name];
-GO
 
 
