@@ -21,7 +21,7 @@ DECLARE
     @Итоговая_стоимость DECIMAL(12,2),
     @Статус NVARCHAR(50);
 
-DECLARE cursor_BookingReport CURSOR LOCAL FAST_FORWARD
+DECLARE cursor_BookingReport CURSOR FAST_FORWARD
 FOR
     SELECT
         b.[Номер_договора],
