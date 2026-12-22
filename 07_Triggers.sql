@@ -50,7 +50,7 @@ BEGIN
         FROM inserted AS i
         JOIN [dbo].[Авиарейс] AS a
             ON i.[ID_рейса] = a.[ID_рейса]
-        WHERE a.[Дата_вылета] < CONVERT(date, GETDATE())
+        WHERE a.[Дата_вылета] < CONVERT(DATE, GETDATE())
     )
     BEGIN
         ROLLBACK TRANSACTION;
